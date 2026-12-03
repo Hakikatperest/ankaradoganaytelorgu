@@ -16,6 +16,7 @@ Denetim:   yasak ifade, kırık iç link, tekrar eden title/description, uzunluk
 ⛔ HTML'i elle düzenleme — buradan üret.
 """
 import html, json, os, re, sys, shutil
+from w4_imza import imza_ic as _w4_ic, imza_tam as _w4_tam  # Web4Medya imzası tek kaynak
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, "_src"))
@@ -257,7 +258,7 @@ def son():
   <p><a href="{ic('ankara-ilceleri/')}">Ankara ilçeleri</a> · <a href="{ic('siparis-hatti/')}">Sipariş hattı</a> · <a href="{ic('hakkimizda/')}">Hakkımızda</a> · <a href="{ic('iletisim/')}">İletişim</a></p></div>
 </div>
 <div class="alt-not"><div class="ic"><p>© 2026 {AD} · Fiyat bilgileri {FIYAT_TARIH} piyasa araştırmasıdır, bağlayıcı teklif değildir.</p></div></div>
-<div class="w4"><div class="w4-bag"><span class="w4-etiket">Web Tasarım:</span> <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener">Web<span class="w4-d">4</span>Medya</a></div></div>
+<div class="w4">{_w4_ic('', False)}</div>
 </footer>
 <div class="dock" id="dock"><a class="dock-tel" href="tel:{TEL}"><small>Sipariş hattı</small><span>{TEL_G}</span></a>
 <a class="dock-wa" href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz">{WA_SVG}</a></div>
