@@ -3,7 +3,7 @@
   function waDonusum() {
     try {
       if (window.DT_ADS_WA && typeof window.gtag === "function")
-        window.gtag("event", "conversion", { send_to: window.DT_ADS_WA, value: 1.0, currency: "TRY" });
+        window.gtag("event", "conversion", { send_to: window.DT_ADS_WA });
     } catch (_) {}
   }
   var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
