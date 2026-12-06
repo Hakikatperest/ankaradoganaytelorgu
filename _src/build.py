@@ -36,7 +36,7 @@ HARITA_EMBED = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d97974.877
                 "!2zRE_EnkFOQVkgVEVMIMOWUkfDnA!5e0!3m2!1str!2str!4v1792984681174!5m2!1str!2str")
 BUGUN = "2026-10-26"            # yayın tarihi SABİT
 BUGUN_G = "26 Ekim 2026"
-SURUM = "12"
+SURUM = "13"
 YASAK = ["en ucuz", "garanti", "1 numara", "bir numaralı", "%100", "lider", "yılı aşkın", "yıllık tecrübe",
          "en iyi", "sigortalı", "kendi üretimimiz", "fabrikamız", "lorem"]
 
@@ -260,14 +260,8 @@ def son():
 <div class="alt-not"><div class="ic"><p>© 2026 {AD} · Fiyat bilgileri {FIYAT_TARIH} piyasa araştırmasıdır, bağlayıcı teklif değildir.</p></div></div>
 <div class="w4">{_w4_ic('', False)}</div>
 </footer>
-<div class="dock" id="dock"><a class="dock-tel" href="tel:{TEL}"><small>Sipariş hattı</small><span>{TEL_G}</span></a>
+<div class="dock" id="dock"><a class="dock-tel" href="tel:{TEL}"><small>Ücretsiz Danışma Hattı</small><span>{TEL_G}</span></a>
 <a class="dock-wa" href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz">{WA_SVG}</a></div>
-<aside class="danisma" id="danisma" role="dialog" aria-labelledby="danisma-bas" hidden>
- <button class="danisma-kapat" type="button" aria-label="Bildirimi kapat">×</button>
- <span class="danisma-ikon">{ikon("tel")}</span>
- <p class="danisma-bas" id="danisma-bas">Ücretsiz danışma hattımızı arayın:</p>
- <a class="btn btn-mavi nabiz danisma-btn" href="tel:{TEL}">{ikon("tel", "ikon-b")} {TEL_G}</a>
-</aside>
 <script src="{ic('assets/site.js')}?v={SURUM}" defer></script>
 </body>
 </html>
@@ -342,7 +336,7 @@ def sayfa_bas(adim, h1, giris, gorsel, wa_metin, ek=""):
  {iz(adim)}
  <h1>{h1}</h1>
  <p class="giris">{giris}</p>
- <div class="dugmeler"><a class="btn btn-mavi nabiz" href="tel:{TEL}">{ikon("tel", "ikon-b")} {TEL_G}</a>
+ <div class="dugmeler"><a class="btn btn-mavi nabiz btn-hat" href="tel:{TEL}">{ikon("tel", "ikon-b")}<span class="btn-hat-m"><small>Ücretsiz Danışma Hattı</small><b>{TEL_G}</b></span></a>
  <a class="btn btn-cizgi" href="{wa(wa_metin)}" target="_blank" rel="noopener">{WA_SVG} WhatsApp</a></div>
  {ek}
 </div></section>"""
@@ -420,7 +414,7 @@ def anasayfa():
   <h1>Ankara Tel Örgü <span>ve Çit Sistemleri</span></h1>
   <p class="giris">Tel örgü, dikenli tel, kafes tel, panel çit, jiletli tel, çim çit… Hepsini burada; fiyatıyla, çeşidiyle,
   nerede işe yarayıp nerede yaramadığıyla anlattık. Tüm sorularınız için 7/24 arayabilirsiniz.</p>
-  <div class="dugmeler"><a class="btn btn-mavi nabiz" href="tel:{TEL}">{ikon("tel", "ikon-b")} {TEL_G}</a>
+  <div class="dugmeler"><a class="btn btn-mavi nabiz btn-hat" href="tel:{TEL}">{ikon("tel", "ikon-b")}<span class="btn-hat-m"><small>Ücretsiz Danışma Hattı</small><b>{TEL_G}</b></span></a>
   <a class="btn btn-cizgi" href="{wa('Merhaba, tel örgü için teklif almak istiyorum.')}" target="_blank" rel="noopener">{WA_SVG} WhatsApp</a></div>
   <ul class="hero-rozet">{rozet}</ul>
 </div></section>
