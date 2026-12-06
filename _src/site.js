@@ -1,5 +1,11 @@
 /* Doğanay Tel Örgü — menü, alt çubuk, ışık kutusu */
 (function () {
+  function waDonusum() {
+    try {
+      if (window.DT_ADS_WA && typeof window.gtag === "function")
+        window.gtag("event", "conversion", { send_to: window.DT_ADS_WA, value: 1.0, currency: "TRY" });
+    } catch (_) {}
+  }
   var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
   if (btn && menu) {
     btn.addEventListener("click", function () {
@@ -36,6 +42,7 @@
       sat.push("İlçe: " + f.ilce.value);
       sat.push("Montaj: " + f.montaj.value);
       if (f.not.value) sat.push("Not: " + f.not.value);
+      waDonusum();
       window.open("https://wa.me/" + sf.getAttribute("data-wa") + "?text=" + encodeURIComponent(sat.join("\n")), "_blank", "noopener");
     });
   }
@@ -61,6 +68,11 @@
     if (a && typeof window.gtag_report_conversion === "function") {
       try { window.gtag_report_conversion(); } catch (_) {}
     }
+  }, true);
+
+  // Google Ads "WhatsApp tıklaması" dönüşümü: her wa.me bağlantısı (etiket build.py ADS_WA; boşsa gönderilmez)
+  document.addEventListener("click", function (e) {
+    if (e.target.closest('a[href*="wa.me/"]')) waDonusum();
   }, true);
 
   // ışık kutusu
