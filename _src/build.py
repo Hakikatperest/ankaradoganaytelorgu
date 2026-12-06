@@ -36,7 +36,7 @@ HARITA_EMBED = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d97974.877
                 "!2zRE_EnkFOQVkgVEVMIMOWUkfDnA!5e0!3m2!1str!2str!4v1792984681174!5m2!1str!2str")
 BUGUN = "2026-10-26"            # yayın tarihi SABİT
 BUGUN_G = "26 Ekim 2026"
-SURUM = "15"
+SURUM = "16"
 YASAK = ["en ucuz", "garanti", "1 numara", "bir numaralı", "%100", "lider", "yılı aşkın", "yıllık tecrübe",
          "en iyi", "sigortalı", "kendi üretimimiz", "fabrikamız", "lorem"]
 
@@ -45,6 +45,9 @@ ADS_ID = "AW-18538306458"
 ADS_ARAMA = "AW-18538306458/4mpuCIvJ2MYdEJq34IdF"
 # WhatsApp tıklaması dönüşümü: Ads'te eylem oluşturulunca etiketi buraya yaz ("AW-…/…"); boşken hiçbir şey gönderilmez
 ADS_WA = "AW-18538306458/MViYCIed3sYdEJq34IdF"
+# Web4Medya sahte tıklama takibi (panel: web4medya.com/ads-takip, site id 18)
+W4T_ANAHTAR = "w4-ib8dx23cm552jtbh"
+W4T_KOD = f'<script async src="https://www.web4medya.com/w4t.js" data-key="{W4T_ANAHTAR}"></script>'
 ADS_ETIKET = f"""<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={ADS_ID}"></script>
 <script>
@@ -212,6 +215,7 @@ def bas(yol, title, desc, sema, ogimg=None, onyukle=None, aktif=""):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{ic('assets/site.css')}?v={SURUM}">
 {ADS_ETIKET}
+{W4T_KOD}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": sema}, ensure_ascii=False)}</script>
 </head>
 <body>
